@@ -27,7 +27,7 @@ for x in rows:
     seen.add(key)
     cov = clean(x["coverage_estimate"])
     out.append([x["year_season"], x["geography"], "national" if x["geography_type"] == "National" else "state",
-                x["vaccine"], clean(x["dose"]) if x["dose"] and x["dose"] != x["vaccine"] else "required doses", num(cov),
+                x["vaccine"], "potentially achievable" if x["vaccine"] == "MMR (PAC)" else clean(x["dose"]) or "required doses", num(cov),
                 "" if num(cov) else STATUS.get(cov.upper(), cov.lower()), num(x["population_sample_size"]),
                 num(x["percent_surveyed"]), num(x["number_of_exemptions"]), "" if clean(x["survey_type"]).upper() in ("NA", "NAN") else clean(x["survey_type"]).strip(" ."),
                 clean(x["foot_notes"])])

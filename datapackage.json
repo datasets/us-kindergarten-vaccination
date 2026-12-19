@@ -171,7 +171,7 @@
           {
             "name": "dose",
             "type": "string",
-            "description": "Dose or exemption type as CDC gives it (e.g. 2 Doses (or disease history), Any Exemption), or required doses where CDC gives none (the doses the state requires)."
+            "description": "Dose or exemption type as CDC gives it (e.g. 2 Doses (or disease history), Any Exemption); required doses where CDC gives none (the doses the state requires); potentially achievable for MMR (PAC)."
           },
           {
             "name": "coverage_pct",
@@ -222,7 +222,7 @@
           {
             "name": "footnotes",
             "type": "string",
-            "description": "CDC's footnote symbols for the row; see the CDC SchoolVaxView notes."
+            "description": "CDC's footnote symbols for the row, as published (some arrive garbled); see the CDC SchoolVaxView notes."
           }
         ]
       }
