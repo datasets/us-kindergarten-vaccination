@@ -1,0 +1,19 @@
+{
+  "retrieved": "2026-12-19",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "rowsUpdatedAt": "2026-08-28",
+  "files": [
+    {
+      "name": "ijqb-a7ye.csv",
+      "url": "https://data.cdc.gov/resource/ijqb-a7ye.csv?$limit=500000",
+      "bytes": 860186,
+      "sha256": "6fb99da8935e18e8ab81f4beeec3e36b255ee2c1530296cc9ed4a9cb8028ca48"
+    },
+    {
+      "name": "ijqb-a7ye.metadata.json",
+      "url": "https://data.cdc.gov/api/views/ijqb-a7ye",
+      "bytes": 23373,
+      "sha256": "7eb0fb1b6a63d9c1394fa5e86fa2bf8b057d659b856c83abf5baf717ab530471"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "name": "us-kindergarten-vaccination",
+  "title": "US kindergarten vaccination coverage and exemptions by state since 2009",
+  "description": "The share of US kindergartners with a vaccine exemption rose from 2.5% in 2019-20 to 4.2% in 2025-26, a record, while MMR coverage fell from 95.2% to 92.4%, below the 95% usually needed to stop measles spreading. In Idaho 17.5% of kindergartners had an exemption. Vaccination coverage (MMR, DTaP, polio, hepatitis B, chickenpox) and exemptions among kindergartners for every state and the nation, each school year since 2009-10, from the CDC.",
+  "keywords": [
+    "kindergarten vaccination rates by state",
+    "vaccine exemptions by state",
+    "mmr vaccination rate kindergarten",
+    "cdc schoolvaxview",
+    "measles vaccination coverage us",
+    "school vaccine exemptions"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US federal government (Centers for Disease Control and Prevention). CDC asks for attribution.",
+      "path": "https://www.cdc.gov/other/agencymaterials.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Centers for Disease Control and Prevention, National Center for Immunization and Respiratory Diseases, Vaccination Coverage and Exemptions among Kindergartners (SchoolVaxView), data.cdc.gov dataset ijqb-a7ye",
+      "path": "https://data.cdc.gov/Vaccinations/Vaccination-Coverage-and-Exemptions-among-Kinderga/ijqb-a7ye"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "minRows": 8700,
+      "key": [
+        "school_year",
+        "geography",
+        "vaccine",
+        "dose"
+      ],
+      "maxKeyLoss": 0,
+      "resources": {
+        "data/national.csv": {
+          "minRows": 17,
+          "key": "school_year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/national.csv",
+      "name": "national",
+      "title": "United States: kindergarten vaccination coverage and exemptions by school year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "school_year"
+        ],
+        "fields": [
+          {
+            "name": "school_year",
+            "type": "string",
+            "description": "School year, e.g. 2025-26."
+          },
+          {
+            "name": "mmr_pct",
+            "type": "number",
+            "description": "Kindergartners with 2 doses of MMR (measles, mumps and rubella) vaccine, percent.",
+            "unit": "%",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "dtap_pct",
+            "type": "number",
+            "description": "With the required doses of DTaP (diphtheria, tetanus and whooping cough) vaccine, percent.",
+            "unit": "%",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "polio_pct",
+            "type": "number",
+            "description": "With the required doses of polio vaccine, percent.",
+            "unit": "%",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "any_exemption_pct",
+            "type": "number",
+            "description": "With an exemption from one or more required vaccines, percent.",
+            "unit": "%",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "non_medical_exemption_pct",
+            "type": "number",
+            "description": "With a non-medical (religious or personal belief) exemption, percent.",
+            "unit": "%",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "medical_exemption_pct",
+            "type": "number",
+            "description": "With a medical exemption, percent.",
+            "unit": "%",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/kindergarten-vaccination.csv",
+      "name": "kindergarten-vaccination",
+      "title": "Kindergarten vaccination coverage and exemptions by state, vaccine and school year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "school_year",
+          "geography",
+          "vaccine",
+          "dose"
+        ],
+        "fields": [
+          {
+            "name": "school_year",
+            "type": "string",
+            "description": "School year."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "State, District of Columbia, a separately reported city or part of a state (NY-City of New York, NY-Rest of state, TX-City of Houston), United States, or U.S. Median (the median of the states)."
+          },
+          {
+            "name": "geography_type",
+            "type": "string",
+            "description": "national or state.",
+            "constraints": {
+              "enum": [
+                "national",
+                "state"
+              ]
+            }
+          },
+          {
+            "name": "vaccine",
+            "type": "string",
+            "description": "Vaccine, or Exemption. MMR (PAC) is MMR potentially achievable coverage: coverage plus kindergartners without an exemption who are not yet up to date."
+          },
+          {
+            "name": "dose",
+            "type": "string",
+            "description": "Dose or exemption type as CDC gives it (e.g. 2 Doses (or disease history), Any Exemption), or required doses where CDC gives none (the doses the state requires)."
+          },
+          {
+            "name": "coverage_pct",
+            "type": "number",
+            "description": "Percent of kindergartners vaccinated, or with the exemption; empty where status gives a reason.",
+            "unit": "%",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Why coverage is empty: not available, not required (the state does not require that vaccine) or not reported; empty when there is a value."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Kindergarten population CDC reports for the state and year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "percent_surveyed",
+            "type": "number",
+            "description": "Percent of the kindergarten population covered by the state's survey.",
+            "unit": "%",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "exemptions",
+            "type": "integer",
+            "description": "Number of kindergartners with the exemption, where given.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "survey_type",
+            "type": "string",
+            "description": "How the state collected the data (census, cluster sample, voluntary response and so on), as CDC writes it."
+          },
+          {
+            "name": "footnotes",
+            "type": "string",
+            "description": "CDC's footnote symbols for the row; see the CDC SchoolVaxView notes."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "exemptions",
+      "title": "A record 4.2% of US kindergartners had a vaccine exemption in 2025-26, up from 2.5% in 2019-20",
+      "description": "Share of US kindergartners with an exemption from one or more required vaccines, by school year (no national figure for 2010-11). Over the same years MMR coverage fell from 95.2% to 92.4%.",
+      "resources": [
+        "national"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "datum.any_exemption_pct != null && datum.any_exemption_pct !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.any_exemption_pct)",
+            "as": "pct"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#4338ca"
+        },
+        "encoding": {
+          "x": {
+            "field": "school_year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": -45
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "title": "Kindergartners with an exemption (%)"
+          },
+          "tooltip": [
+            {
+              "field": "school_year",
+              "title": "School year"
+            },
+            {
+              "field": "pct",
+              "title": "With an exemption (%)",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
