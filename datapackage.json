@@ -251,7 +251,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#4338ca"
+          "color": "#111827"
         },
         "encoding": {
           "x": {
